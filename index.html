@@ -271,7 +271,13 @@ cars.forEach((car,i)=>{
     opt.textContent=car.name;
     select.appendChild(opt);
   });
-});.forEach(link=>link.addEventListener('click',()=>{carSelects.forEach(s=>s.value=link.dataset.car)}));
+});
+
+document.querySelectorAll('[data-car]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    carSelects.forEach(s=>s.value=link.dataset.car);
+  });
+});
     document.getElementById('year').textContent=new Date().getFullYear();
     document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
     document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
