@@ -46,8 +46,31 @@
     .fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .car-card{background:var(--panel);border:1px solid var(--line);transition:.2s}
     .car-card:hover{border-color:rgba(165,214,90,.55);transform:translateY(-3px)}
-    .car-photo{height:185px;background:linear-gradient(135deg,#1c2b21,#111a15);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative}
-    .car-photo span{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.35);font-weight:800;text-transform:uppercase}
+   .car-photo{
+  height:185px;
+  background:linear-gradient(135deg,#1c2b21,#111a15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.car-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.car-photo span{
+  position:absolute;
+  font-size:10px;
+  letter-spacing:.16em;
+  color:rgba(255,255,255,.35);
+  font-weight:800;
+  text-transform:uppercase;
+  pointer-events:none;
+}
     .car-info{padding:19px}.car-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
     .car-info h3{font-size:19px;margin:0}.class{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
     .specs{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:14px 0 18px}
@@ -185,17 +208,70 @@
   <footer><div class="wrap footer-inner"><div class="footer-brand">ZELE<span>CAR</span></div><div>SMART CHOICE. HONEST PRICE.</div><div>© <span id="year"></span> ZELECAR · Sarajevo</div></div></footer>
 
   <script>
-    // PRIVREMENI PODACI: zamijeniti stvarnim modelima i cijenama nakon dostave flote.
-    const cars = Array.from({length:12},(_,i)=>({name:`Vozilo ${String(i+1).padStart(2,'0')}`,type:"Kategorija vozila",gear:"Mjenjač prema modelu",seats:"Broj sjedišta",price:"Na upit"}));
-    const fleet = document.getElementById('fleetGrid');
-    const carSelects = [document.getElementById('quickCar'),document.getElementById('car')];
-    cars.forEach((car,i)=>{
-      const card=document.createElement('article');card.className='car-card';
-      card.innerHTML=`<div class="car-photo"><span>Fotografija vozila ${String(i+1).padStart(2,'0')}</span></div><div class="car-info"><div class="car-top"><h3>${car.name}</h3><span class="class">ZELECAR FLEET</span></div><div class="specs"><span>${car.type}</span><span>${car.gear}</span><span>${car.seats}</span></div><div class="car-bottom"><div class="price"><strong>${car.price}</strong></div><a class="small-btn" href="#rezervacija" data-car="${car.name}">ZATRAŽI →</a></div></div>`;
-      fleet.appendChild(card);
-      carSelects.forEach(select=>{const opt=document.createElement('option');opt.value=car.name;opt.textContent=car.name;select.appendChild(opt)});
-    });
-    document.querySelectorAll('[data-car]').forEach(link=>link.addEventListener('click',()=>{carSelects.forEach(s=>s.value=link.dataset.car)}));
+   const cars = [
+  {name:"Ford – bijeli 1",image:"images/vozilo-01.jpg"},
+  {name:"Ford – bijeli 2",image:"images/vozilo-02.jpg"},
+  {name:"Ford – bijeli 3",image:"images/vozilo-03.jpg"},
+  {name:"Ford – bijeli 4",image:"images/vozilo-04.jpg"},
+  {name:"Ford – plavi 1",image:"images/vozilo-05.jpg"},
+  {name:"Ford – plavi 2",image:"images/vozilo-06.jpg"},
+  {name:"Hyundai 1",image:"images/vozilo-07.jpg"},
+  {name:"Hyundai 2",image:"images/vozilo-08.jpg"},
+  {name:"Hyundai Elantra",image:"images/vozilo-09.jpg"},
+  {name:"Noviji Ford Focus",image:"images/vozilo-10.jpg"},
+  {name:"Vozilo 11",image:"images/vozilo-11.jpg"},
+  {name:"Vozilo 12",image:"images/vozilo-12.jpg"}
+];
+
+const fleet = document.getElementById('fleetGrid');
+const carSelects = [
+  document.getElementById('quickCar'),
+  document.getElementById('car')
+];
+
+cars.forEach((car,i)=>{
+  const card=document.createElement('article');
+  card.className='car-card';
+
+  const number=String(i+1).padStart(2,'0');
+
+  card.innerHTML=`
+    <div class="car-photo">
+      <img
+        src="${car.image}"
+        alt="${car.name}"
+        onload="this.nextElementSibling.style.display='none'"
+        onerror="this.remove()"
+      >
+      <span>FOTOGRAFIJA VOZILA ${number}</span>
+    </div>
+    <div class="car-info">
+      <div class="car-top">
+        <h3>${car.name}</h3>
+        <span class="class">ZELECAR FLEET</span>
+      </div>
+      <div class="specs">
+        <span>Automobil</span>
+        <span>Karakteristike na upit</span>
+      </div>
+      <div class="car-bottom">
+        <div class="price"><strong>Na upit</strong></div>
+        <a class="small-btn" href="#rezervacija" data-car="${car.name}">
+          ZATRAŽI →
+        </a>
+      </div>
+    </div>
+  `;
+
+  fleet.appendChild(card);
+
+  carSelects.forEach(select=>{
+    const opt=document.createElement('option');
+    opt.value=car.name;
+    opt.textContent=car.name;
+    select.appendChild(opt);
+  });
+});.forEach(link=>link.addEventListener('click',()=>{carSelects.forEach(s=>s.value=link.dataset.car)}));
     document.getElementById('year').textContent=new Date().getFullYear();
     document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
     document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
