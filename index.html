@@ -123,7 +123,7 @@
       <button class="menu" id="menuBtn" aria-label="Otvori meni">MENI ☰</button>
       <nav class="navlinks" id="navLinks">
         <a href="#pocetna">POČETNA</a><a href="#flota">NAŠA FLOTA</a><a href="#prednosti">ZAŠTO ZELECAR</a><a href="#kontakt">KONTAKT</a>
-        <a class="nav-cta" href="#rezervacija">REZERVIŠI VOZILO</a>
+        <a class="nav-cta" href="#rezervacija">REZERVIŠI LO</a>
       </nav>
     </div>
   </header>
@@ -134,7 +134,7 @@
         <div>
           <div class="eyebrow">RENT A CAR · SARAJEVO</div>
           <h1>YOUR RIDE.<br><span>YOUR TERMS.</span></h1>
-          <p class="lead">Pouzdan rent a car u Sarajevu. Odaberite vozilo koje vam odgovara, pošaljite zahtjev za rezervaciju i prepustite ostalo našem timu.</p>
+          <p class="lead">Pouzdan rent a car u Sarajevu. Odaberite lo koje vam odgovara, pošaljite zahtjev za rezervaciju i prepustite ostalo našem timu.</p>
           <div class="hero-perks" aria-label="Glavne prednosti ZELECAR-a">
             <div class="hero-perks" aria-label="Glavne prednosti ZELECAR-a">
   <div class="perk"><span class="perk-icon">✓</span> BEZ DEPOZITA</div>
@@ -142,18 +142,18 @@
   <div class="perk"><span class="perk-icon">✓</span> NEOGRANIČENI KILOMETRI</div>
   <div class="perk"><span class="perk-icon">✓</span> PRELAZAK GRANICE BEZ NAKNADE</div>
 </div>
-          <div class="hero-actions"><a class="btn" href="#rezervacija">REZERVIŠI VOZILO</a><a class="btn-outline" href="#flota">POGLEDAJ FLOTU</a></div>
+          <div class="hero-actions"><a class="btn" href="#rezervacija">REZERVIŠI LO</a><a class="btn-outline" href="#flota">POGLEDAJ FLOTU</a></div>
         </div>
       </div>
     </section>
 
     <div class="booking" id="rezervacija">
       <div class="wrap">
-        <div class="booking-head"><div><h2>Pronađite vozilo za svoje putovanje</h2><p>Pošaljite nam datume, a mi ćemo potvrditi dostupnost.</p></div></div>
+        <div class="booking-head"><div><h2>Pronađite lo za svoje putovanje</h2><p>Pošaljite nam datume, a mi ćemo potvrditi dostupnost.</p></div></div>
         <form id="quickBooking" class="booking-grid">
           <div class="field"><label for="pickup">Preuzimanje</label><input id="pickup" name="pickup" type="datetime-local" required></div>
           <div class="field"><label for="dropoff">Vraćanje</label><input id="dropoff" name="dropoff" type="datetime-local" required></div>
-          <div class="field"><label for="quickCar">Vozilo</label><select id="quickCar" name="car"><option value="Nije odabrano">Bilo koje vozilo</option></select></div>
+          <div class="field"><label for="quickCar">lo</label><select id="quickCar" name="car"><option value="Nije odabrano">Bilo koje lo</option></select></div>
           <div class="field"><label for="quickPhone">Telefon</label><input id="quickPhone" name="phone" type="tel" placeholder="+387..." required></div>
           <button class="btn" type="submit">POŠALJI ZAHTJEV</button>
         </form>
@@ -162,7 +162,7 @@
 
     <section id="flota">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">IZABERITE SVOJ AUTOMOBIL</div><h2>Naša flota</h2></div><p>Upoznajte našu ponudu vozila. Fotografije, detaljne karakteristike i cijene ćemo dopuniti stvarnim podacima i fotografijama ZELECAR flote.</p></div>
+        <div class="section-head"><div><div class="eyebrow">IZABERITE SVOJ AUTOMOBIL</div><h2>Naša flota</h2></div><p>Upoznajte našu ponudu la. Fotografije, detaljne karakteristike i cijene ćemo dopuniti stvarnim podacima i fotografijama ZELECAR flote.</p></div>
         <div class="fleet-grid" id="fleetGrid"></div>
         <div style="max-width:800px; margin:36px auto 0;">
   <img
@@ -240,7 +240,6 @@
   {name:"Ford - Focus, MK2, hatchback, benzin, manuelni mijenjač",image:"images/images/vozilo-07.jpg.jpg"},
   {name:"Hyundai - Elantra, benzin, automatik",image:"images/images/vozilo-08.jpg.jpg"},
   {name:"Hyundai - I30, benzin, automatik",image:"images/images/vozilo-09.jpg.jpg"},
-  {name:"Hyundai - I30, benzin, automatik",image:"images/images/vozilo-10.jpg.jpg"},
 ];
 
 const fleet = document.getElementById('fleetGrid');
